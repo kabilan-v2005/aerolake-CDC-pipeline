@@ -1,0 +1,20 @@
+{
+  "name": "olist-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "aerolake-postgres",
+    "database.port": "5432",
+    "database.user": "olist_user",
+    "database.password": "olist_pass",
+    "database.dbname": "olist_db",
+    "topic.prefix": "olist",
+    "table.include.list": "public.customers,public.sellers,public.products,public.orders,public.order_items,public.order_payments,public.order_reviews",
+    "slot.name": "debezium_olist_slot",
+    "plugin.name": "pgoutput",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}

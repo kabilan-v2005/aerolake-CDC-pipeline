@@ -1,0 +1,29 @@
+# Secrets - NEVER push credentials
+.env
+*.pem
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Spark
+/tmp/
+metastore_db/
+spark-warehouse/
+derby.log
+
+# IDE
+.vscode/
+.idea/
+
+# Data files (too large for GitHub)
+data/olist/*.csv
+data/olist/*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+data/

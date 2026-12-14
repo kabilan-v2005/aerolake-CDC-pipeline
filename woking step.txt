@@ -1,0 +1,45 @@
+PHASE 1:
+install docker 
+create user for docker
+create docker-compose.yml file
+write the code to set up docker images for - (kafka,debezium,postgres) including versions etc
+give permission and start docker on machine and check status is running
+then execute (docker compose up -d) command to install required images on docker 
+check they are running using command - (docker compose ps)
+
+open postgres on docker using command (docker exec -it aerolake-postgres psql -U olist_user -d olist_db)
+execute the table structure query on it 
+tables : Customers,Sellers,Products,Orders,Order_items,Order_payments,Order_reviews
+download the dataset on kaggel in zip
+unzip the files in project folder(dict)
+create the python file name (load_data.py) to load dataset datas into postgres DB
+connet the debezium to postgres for that create a json file name debezium_config.json - this track the changes happend form database by (WAL) write along log 
+
+Send this config to Kafka Connect to start the connector
+You should see an HTTP/1.1 201 Created response. This means Debezium is now actively reading the PostgreSQL Write-Ahead Log!
+
+Verify CDC is Actually Working
+Insert a fake test order directly into PostgreSQL
+Read from the Kafka topic to see if Debezium caught it
+
+PHASE 2:
+create s3 bucket on AWS named (aerolake-datalake-kv)
+create IAM user and allow (Amazons3Fullaccess and AWSGlueConsoleFullAccess)
+open the IAM user ---> security credentials ---> create key access ---> copy the access key and seceret key to connect your spark to s3
+access key - AKIARO**********
+secret access key - 8LcEjT+Qs5c+sG8**************
+create .env file and store s3 credentials
+
+install spark in venv 
+create spark_job.py file and write basic cleaing code and connection code 
+run docker (docker compose up -d)
+wait for an while to all system to start and comes to running state 
+check whether kafks ,postgress are running using (docker compose ps)
+
+run spark_job.py you will see sucessfully loaded to s3 message if not debug
+verify log is loaded on s3 using command - aws s3 ls s3://aerolake-datalake-kv/warehouse/bronze/orders/ --recursive
+
+"I built a real-time CDC Data Lakehouse pipeline. I used Debezium to capture change events from a PostgreSQL database and stream them into Apache Kafka.
+On the processing side, I wrote a PySpark Structured Streaming job that consumes these events, enforces a strict schema on the Debezium JSON envelope, and applies basic data quality filters.
+Finally, I configured Spark to write this processed data directly into an Apache Iceberg table stored in AWS S3. I used Spark checkpointing to guarantee exactly-once processing and fault tolerance. The entire local development environment was containerized using Docker, and the cloud storage was kept within AWS Free Tier limits."
+
